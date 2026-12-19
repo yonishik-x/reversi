@@ -17,8 +17,6 @@
   .score.top-score{transform:rotate(180deg);margin-bottom:8px}
   #msgTop{width:min(92vw,480px);text-align:center;min-height:22px;font-size:15px;margin-bottom:6px;transform:rotate(180deg)}
   #boardWrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center}
-  .chk{font-size:13px;display:flex;align-items:center;gap:5px;padding:8px 4px;cursor:pointer}
-  .chk input{width:17px;height:17px;accent-color:#f5c542}
   .card{flex:1;background:#ffffff14;border:1px solid #ffffff22;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
   .card.turn{outline:2px solid #f5c542}
   .disc{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset -3px -4px 6px #0006,0 2px 4px #0008}
@@ -27,7 +25,7 @@
   .card b{font-size:20px}
   .card span{font-size:12px;color:#cfe8db}
   #msg{width:min(92vw,480px);text-align:center;min-height:24px;font-size:15px;margin-bottom:10px}
-  #board{width:min(92vw,480px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#08331f;padding:8px;border-radius:16px;box-shadow:0 10px 30px #0008;transition:transform .6s ease}
+  #board{width:min(92vw,480px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;background:#08331f;padding:8px;border-radius:16px;box-shadow:0 10px 30px #0008}
   .cell{background:#177245;border-radius:8px;position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;perspective:600px}
   .cell:hover{background:#1d8a54}
   .cell .stone{width:84%;height:84%;border-radius:50%;pointer-events:none;position:relative}
@@ -70,7 +68,6 @@
   </select>
   <button id="undo">待った</button>
   <button id="restart" class="primary">最初から</button>
-  <label class="chk"><input type="checkbox" id="face" checked> 対面（2人対戦で白の番に盤を回転）</label>
 </div>
 
 <div class="score top-score" id="topScore" style="display:none">
@@ -96,7 +93,6 @@ const msgEl=document.getElementById('msg');
 const modeEl=document.getElementById('mode');
 const levelEl=document.getElementById('level');
 const handicapEl=document.getElementById('handicap');
-const faceEl=document.getElementById('face');
 const topScoreEl=document.getElementById('topScore');
 const msgTopEl=document.getElementById('msgTop');
 const FLIP_MS=950, FLIP_STAGGER=200;
@@ -175,7 +171,6 @@ function render(message){
   const is2p = modeEl.value==='2p';
   topScoreEl.style.display = is2p ? 'flex' : 'none';
   msgTopEl.style.display = is2p ? 'block' : 'none';
-  boardEl.style.transform = (is2p && faceEl.checked && turn===WHITE && !gameOver) ? 'rotate(180deg)' : '';
   if(message){ msgEl.textContent=message; msgTopEl.textContent=message; }
 }
 function play(mv){
@@ -241,7 +236,7 @@ function endGame(){
   render('対局終了：'+t);
 }
 document.getElementById('restart').onclick=init;
-modeEl.onchange=init; levelEl.onchange=()=>{}; handicapEl.onchange=init; faceEl.onchange=()=>render(msgEl.textContent);
+modeEl.onchange=init; levelEl.onchange=()=>{}; handicapEl.onchange=init;
 document.getElementById('undo').onclick=()=>{
   if(!history.length) return;
   let steps = (modeEl.value==='cpu') ? 2 : 1;
